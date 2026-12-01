@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy of Bitcredit eBills</title>
+</head>
+<body>
+  <h1>Privacy Policy of Bitcredit eBills</h1>
+
+  <p><em>Last updated: 1 December 2026</em></p>
+
+  <p>This Privacy Policy explains how the Bitcredit eBills Android app handles information.</p>
+
+  <h2>Summary</h2>
+  <p>
+    The app is open-source, non-custodial software. It does not use a user account. Data in the app is stored on the user’s device, and users retain sole control over their private keys, signatures, e-bills and transactions. The app sends data from the user’s device directly to the services described below.
+  </p>
+
+  <h2>Local app data</h2>
+  <p>The user’s identity is a key pair created on the device.</p>
+  <p>
+    The recovery phrase and PIN are kept in the device’s secure storage (Android Keystore). The contacts list stays on the user’s device. When the user names a contact as a party to a bill, the contact’s details become part of that bill.
+  </p>
+
+  <h2>Bills, identities and companies</h2>
+  <p>
+    The app can be used under a pseudonym with limited functionality. Some functions need the user’s name, email and postal address. For an identity or company, users may also enter details such as date and place of birth, ID or registration number, pictures and documents.
+  </p>
+  <p>
+    The app encrypts this data and publishes it, together with bills, endorsements and attachments, through the Bitcredit Nostr Network to relays and Blossom file servers. It can be read by the parties to a bill, including later holders, and by any mint a holder sends the bill to. Relay and file-server operators can see technical data such as IP addresses, public keys and timestamps.
+  </p>
+  <p>Parties to a bill can use its records, such as signatures, attachments and timestamps, as evidence, for example before courts, arbitrators or other competent authorities.</p>
+
+  <h2>Mints</h2>
+  <p>
+    Mints are independent services in the Bitcredit Network. When the user uses a function that involves a mint, such as verifying an email address, receiving email notifications, requesting a quote for a bill or restoring data, the app sends the mint the information that function needs. This can include the user’s email address, bills, their attachments and the details of the parties to them. Each mint handles this information under its own terms.
+  </p>
+  <p>The mint used for these functions is the user’s service mint. It maintains Bitcredit Network records that can be used, together with the recovery phrase, to restore the user’s data.</p>
+
+  <h2>Other services</h2>
+  <p>
+    Text entered into address fields is sent to GeoNames and Photon (komoot) to suggest addresses. The app fetches Bitcoin exchange rates from third-party price services; nothing the user enters is sent. QR codes are read on the device with Google ML Kit, which may send information to Google. These services are run by third parties under their own privacy policies.
+  </p>
+  <p>
+    Payments for bills are made on the Bitcoin blockchain, which is public. The app checks payment status by querying Bitcoin block-explorer (Esplora) servers for a bill’s payment addresses and transactions. Links to transactions and addresses open on mempool.space.
+  </p>
+
+  <h2>Camera and files</h2>
+  <p>
+    The app requests camera access only when the user chooses to scan a QR code or photograph a document. QR-code scanning is performed on the device. Pictures and documents are added only when the user selects them.
+  </p>
+
+  <h2>Biometrics</h2>
+  <p>
+    The app may use fingerprint, face unlock or other device biometrics to unlock the app. Biometric data is processed by the device operating system. The app does not receive or store biometric data.
+  </p>
+
+  <h2>Recovery and backup</h2>
+  <p>The app supports recovery using backups, or the recovery phrase and records maintained by the service mint.</p>
+  <p>The recovery phrase is held only by the user and cannot be recovered if lost. Users are responsible for creating, securing and updating their recovery information and shall keep it secret and offline.</p>
+
+  <h2>Analytics and diagnostics</h2>
+  <p>The app contains no advertising, analytics, crash reporting or tracking.</p>
+
+  <h2>Data sharing</h2>
+  <p>The app does not sell user data or share it for advertising, marketing or tracking.</p>
+
+  <h2>Data deletion</h2>
+  <p>
+    The app includes a “Reset app” function under Settings → Security. When confirmed by the user, it deletes all app data, including the recovery phrase, from the device. Data already published to relays or file servers, or sent to a mint, stays with those operators and the parties to the user’s bills and may be kept permanently.
+  </p>
+
+  <h2>Support</h2>
+  <p>
+    The “Report a bug” function opens the user’s email application, with an optional app log the user can review before sending. Information voluntarily included by the user in an email is processed only to respond to that request.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    This Privacy Policy may be updated when the app’s functionality or data practices change. The updated date will appear above.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    If you have questions about this Privacy Policy, contact:
+    <a href="mailto:github@bitcr.org"><strong>github@bitcr.org</strong></a>
+  </p>
+</body>
+</html>
