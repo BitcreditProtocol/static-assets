@@ -15,22 +15,32 @@ const actions = { contact: "data", pay: "bill" };
 
 const sites = [
   {
-    directory: "ebill-staging.bit.cr",
-    host: "ebill-staging.bit.cr",
+    directory: "app-staging.bit.cr",
+    host: "app-staging.bit.cr",
     appID: "85W65YFC4J.org.bitcr.ebills.staging",
     packageName: "org.bitcr.ebills.staging",
-    androidAppSigningFingerprints: ["REPLACE_WITH_EBILLS_STAGING_ANDROID_SIGNING_SHA256"],
+    androidAppSigningFingerprints: [
+      "98:3C:9D:D4:FA:D2:1B:F8:F1:2E:D6:91:E4:04:7D:33:08:4D:C2:B0:84:9B:ED:A7:2A:10:E2:00:E3:C6:D5:6C",
+      "31:70:76:2C:14:21:78:A0:BB:1F:67:C4:C3:F2:11:88:4C:0C:DF:75:AD:6A:20:EE:E5:E2:85:32:E3:93:9F:F3",
+      "D3:81:AF:18:7D:4C:34:03:A4:6A:B0:BD:08:3C:31:1A:AE:74:95:A5:88:E9:83:97:7A:3D:D0:54:9D:C4:83:56",
+      "B6:83:45:9B:27:C9:8F:B3:0C:0B:8F:9C:98:77:64:0C:02:0D:20:16:10:C8:8C:E6:7A:6C:6A:E4:F2:8A:64:DD",
+    ],
     scheme: "bcrebill-staging",
     androidInstallUrl: null,
     iosInstallUrl: null,
     staging: true,
   },
   {
-    directory: "ebill.bit.cr",
-    host: "ebill.bit.cr",
+    directory: "app.bit.cr",
+    host: "app.bit.cr",
     appID: "85W65YFC4J.org.bitcr.ebills",
     packageName: "org.bitcr.ebills",
-    androidAppSigningFingerprints: ["REPLACE_WITH_EBILLS_PROD_ANDROID_SIGNING_SHA256"],
+    androidAppSigningFingerprints: [
+      "2D:AB:5A:9A:A7:AF:2A:C9:EB:85:91:FD:41:B2:48:61:68:98:08:D4:56:0C:F2:F8:BE:46:5E:AC:DD:2C:C6:08",
+      "4E:8E:42:0F:47:5F:E5:1C:5C:EA:A8:4E:F3:19:10:4B:4F:47:F1:CB:32:C1:94:E9:47:34:4A:DD:A9:42:D7:3C",
+      "D3:81:AF:18:7D:4C:34:03:A4:6A:B0:BD:08:3C:31:1A:AE:74:95:A5:88:E9:83:97:7A:3D:D0:54:9D:C4:83:56",
+      "B5:06:13:24:16:1D:D8:AE:B8:F4:12:A9:EA:E0:BB:5B:E2:40:D1:D1:A6:D8:62:19:B2:FA:CB:C4:7A:5E:64:79",
+    ],
     scheme: "bcrebill",
     androidInstallUrl: "https://play.google.com/store/apps/details?id=org.bitcr.ebills",
     iosInstallUrl: "REPLACE_WITH_EBILLS_APP_STORE_URL",

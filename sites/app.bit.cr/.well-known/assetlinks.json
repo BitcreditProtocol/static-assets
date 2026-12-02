@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.bitcr.ebills",
+      "sha256_cert_fingerprints": [
+        "2D:AB:5A:9A:A7:AF:2A:C9:EB:85:91:FD:41:B2:48:61:68:98:08:D4:56:0C:F2:F8:BE:46:5E:AC:DD:2C:C6:08",
+        "4E:8E:42:0F:47:5F:E5:1C:5C:EA:A8:4E:F3:19:10:4B:4F:47:F1:CB:32:C1:94:E9:47:34:4A:DD:A9:42:D7:3C",
+        "D3:81:AF:18:7D:4C:34:03:A4:6A:B0:BD:08:3C:31:1A:AE:74:95:A5:88:E9:83:97:7A:3D:D0:54:9D:C4:83:56",
+        "B5:06:13:24:16:1D:D8:AE:B8:F4:12:A9:EA:E0:BB:5B:E2:40:D1:D1:A6:D8:62:19:B2:FA:CB:C4:7A:5E:64:79"
+      ]
+    }
+  }
+]

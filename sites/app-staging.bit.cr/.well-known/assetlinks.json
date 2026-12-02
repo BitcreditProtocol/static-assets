@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.bitcr.ebills.staging",
+      "sha256_cert_fingerprints": [
+        "98:3C:9D:D4:FA:D2:1B:F8:F1:2E:D6:91:E4:04:7D:33:08:4D:C2:B0:84:9B:ED:A7:2A:10:E2:00:E3:C6:D5:6C",
+        "31:70:76:2C:14:21:78:A0:BB:1F:67:C4:C3:F2:11:88:4C:0C:DF:75:AD:6A:20:EE:E5:E2:85:32:E3:93:9F:F3",
+        "D3:81:AF:18:7D:4C:34:03:A4:6A:B0:BD:08:3C:31:1A:AE:74:95:A5:88:E9:83:97:7A:3D:D0:54:9D:C4:83:56",
+        "B6:83:45:9B:27:C9:8F:B3:0C:0B:8F:9C:98:77:64:0C:02:0D:20:16:10:C8:8C:E6:7A:6C:6A:E4:F2:8A:64:DD"
+      ]
+    }
+  }
+]

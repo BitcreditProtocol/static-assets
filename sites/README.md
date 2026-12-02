@@ -4,8 +4,8 @@ Each immediate child directory is an independent website deployment root:
 
 ```text
 sites/
-├── ebill-staging.bit.cr/
-├── ebill.bit.cr/
+├── app-staging.bit.cr/
+├── app.bit.cr/
 ├── wallet-staging.bit.cr/
 └── wallet.bit.cr/
 ```
@@ -18,8 +18,8 @@ No framework or build command is required. Configure each Git-integrated Pages p
 | --- | --- | --- | --- |
 | Wallet staging | `sites/wallet-staging.bit.cr` | `.` | `wallet-staging.bit.cr` |
 | Wallet production | `sites/wallet.bit.cr` | `.` | `wallet.bit.cr` |
-| eBills staging | `sites/ebill-staging.bit.cr` | `.` | `ebill-staging.bit.cr` |
-| eBills production | `sites/ebill.bit.cr` | `.` | `ebill.bit.cr` |
+| eBills staging | `sites/app-staging.bit.cr` | `.` | `app-staging.bit.cr` |
+| eBills production | `sites/app.bit.cr` | `.` | `app.bit.cr` |
 
 ## Wallet Universal Links and Android App Links
 
@@ -168,8 +168,8 @@ The eBills app (Bitcredit e-bills, a separate Flutter app from the wallet) has i
 
 | Environment | Pages root | HTTPS host | iOS application identifier | Android package | Custom-scheme fallback |
 | --- | --- | --- | --- | --- | --- |
-| Staging | `sites/ebill-staging.bit.cr` | `ebill-staging.bit.cr` | `85W65YFC4J.org.bitcr.ebills.staging` | `org.bitcr.ebills.staging` | `bcrebill-staging://` |
-| Production | `sites/ebill.bit.cr` | `ebill.bit.cr` | `85W65YFC4J.org.bitcr.ebills` | `org.bitcr.ebills` | `bcrebill://` |
+| Staging | `sites/app-staging.bit.cr` | `app-staging.bit.cr` | `85W65YFC4J.org.bitcr.ebills.staging` | `org.bitcr.ebills.staging` | `bcrebill-staging://` |
+| Production | `sites/app.bit.cr` | `app.bit.cr` | `85W65YFC4J.org.bitcr.ebills` | `org.bitcr.ebills` | `bcrebill://` |
 
 Development has no website association and uses only `bcrebill-dev://`.
 
@@ -193,15 +193,15 @@ The custom-scheme handoff keeps each parameter's name: “Already have the app? 
 
 ### Open placeholders
 
-The eBills sites carry `REPLACE_WITH_...` placeholders for values nobody has yet, because neither app has been distributed:
+The eBills sites carry a `REPLACE_WITH_...` placeholder for a value nobody has yet, because the iOS app is not listed:
 
 | Placeholder | File(s) | What it needs |
 | --- | --- | --- |
-| `REPLACE_WITH_EBILLS_STAGING_ANDROID_SIGNING_SHA256` | `ebill-staging.bit.cr/.well-known/assetlinks.json` | The SHA-256 fingerprint of every certificate that signs a staging build that should open App Links (Play app signing, the Play internal app sharing key if PR previews should open links, and any CI key used for directly distributed APKs). |
-| `REPLACE_WITH_EBILLS_PROD_ANDROID_SIGNING_SHA256` | `ebill.bit.cr/.well-known/assetlinks.json` | The Play app signing certificate fingerprint for `org.bitcr.ebills`, plus any other key whose APKs should open App Links. |
-| `REPLACE_WITH_EBILLS_APP_STORE_URL` | `ebill.bit.cr/site-config.js`, the `ios-install` badge in `ebill.bit.cr/index.html`, `contact/index.html` and `pay/index.html` | The production App Store URL, `https://apps.apple.com/app/id<Apple ID>`. In the HTML, also drop the badge's `hidden` attribute. |
+| `REPLACE_WITH_EBILLS_APP_STORE_URL` | `app.bit.cr/site-config.js`, the `ios-install` badge in `app.bit.cr/index.html`, `contact/index.html` and `pay/index.html` | The production App Store URL, `https://apps.apple.com/app/id<Apple ID>`. In the HTML, also drop the badge's `hidden` attribute. |
 
-Replace the fingerprints in the association files and in the expected lists of both `scripts/validate-ebill-link-sites.mjs` and `scripts/validate-ebill-link-deployment.mjs`; replace the App Store URL in the same two scripts. Until then the badge for a placeholder listing is hidden by `fallback.js` and `landing.js` (and by the `hidden` attribute without JavaScript), and the production root carries no `apple-itunes-app` Smart App Banner. Once the Apple ID is known, add the banner to `ebill.bit.cr/index.html` only, as on `wallet.bit.cr`. As for the wallet, confirm the signed apps' `application-identifier` entitlements match the AASA `appIDs` before deploying.
+Replace the App Store URL in `scripts/validate-ebill-link-sites.mjs` and `scripts/validate-ebill-link-deployment.mjs` too. Until then the badge for a placeholder listing is hidden by `fallback.js` and `landing.js` (and by the `hidden` attribute without JavaScript), and the production root carries no `apple-itunes-app` Smart App Banner. Once the Apple ID is known, add the banner to `app.bit.cr/index.html` only, as on `wallet.bit.cr`. As for the wallet, confirm the signed apps' `application-identifier` entitlements match the AASA `appIDs` before deploying.
+
+The `assetlinks.json` files list the SHA-256 fingerprints of the Android signing certificates for each package. A new signing key needs its fingerprint added to the association file and to the expected lists of both validation scripts.
 
 Staging is tester-distributed, so its pages show an “Open staging eBills” button on phones instead of store badges, like the wallet's staging pages.
 
@@ -210,10 +210,10 @@ Staging is tester-distributed, so its pages show an “Open staging eBills” bu
 ```sh
 node scripts/validate-ebill-link-sites.mjs            # structural; warns about the placeholders
 node scripts/validate-ebill-link-sites.mjs --strict   # fails until every placeholder is replaced
-node scripts/validate-ebill-link-deployment.mjs ebill-staging.bit.cr
-node scripts/validate-ebill-link-deployment.mjs ebill.bit.cr
+node scripts/validate-ebill-link-deployment.mjs app-staging.bit.cr
+node scripts/validate-ebill-link-deployment.mjs app.bit.cr
 ```
 
 CI runs the structural check. Switch it to `--strict` in `.github/workflows/validate.yml` once the placeholders are gone. The deployment check fails while `assetlinks.json` carries a placeholder.
 
-On Android, verify with `adb shell pm verify-app-links --re-verify org.bitcr.ebills.staging` (or `org.bitcr.ebills`) and `adb shell pm get-app-links <package>`. The Apple CDN copies are at `https://app-site-association.cdn-apple.com/a/v1/ebill-staging.bit.cr` and `.../ebill.bit.cr`. The Cloudflare security settings and rollout order above apply unchanged.
+On Android, verify with `adb shell pm verify-app-links --re-verify org.bitcr.ebills.staging` (or `org.bitcr.ebills`) and `adb shell pm get-app-links <package>`. The Apple CDN copies are at `https://app-site-association.cdn-apple.com/a/v1/app-staging.bit.cr` and `.../app.bit.cr`. The Cloudflare security settings and rollout order above apply unchanged.
