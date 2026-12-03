@@ -28,14 +28,20 @@ A Preview may have no URL until its Worker has been deployed to production once.
 
 ## Setup, once
 
-Create an account-owned Cloudflare API token (**Manage Account → Account API Tokens**) with two policies, and add it and the account ID as the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`:
+Two account-owned Cloudflare API tokens (**Manage Account → Account API Tokens**), stored under the same name so that only `master` gets the powerful one:
 
-| Scope | Permission | Needed for |
+| Token | Stored as | Scope and permission |
 | --- | --- | --- |
-| Entire Account | **Workers → Admin** | Creating a Worker that does not exist yet. **Editor** is enough once every Worker here exists. |
-| Specified Domains: `bit.cr` | **Workers Routes → Edit** | Attaching or changing a custom domain. |
+| Production | `CLOUDFLARE_API_TOKEN` in the GitHub environment `production` | Entire Account: **Workers → Admin**. Specified Domains `bit.cr`: **Workers Routes → Edit**. |
+| Previews | `CLOUDFLARE_API_TOKEN` as a repository secret | Specified Workers, the ones in the table above: **Workers → Editor**. |
 
-See [Workers roles and permissions](https://developers.cloudflare.com/workers/authorization/workers/). The Workers roles reach no other product, such as Pages, KV or R2.
+`CLOUDFLARE_ACCOUNT_ID` is a repository secret.
+
+In **Settings → Environments → production**, set **Deployment branches and tags** to `master` only. A job on any other branch that names the environment is then refused, so a pull request branch can only ever read the Previews token.
+
+The Previews token is readable by anyone who can push a branch. It cannot create or delete Workers or touch routes, but Cloudflare has no Previews-only permission: **Editor** also allows deploying to production of the listed Workers. Only a separate Cloudflare account for Previews would close that.
+
+Because the Previews token cannot create a Worker, a new site gets Previews only after its Worker exists and has been added to the token. See [Workers roles and permissions](https://developers.cloudflare.com/workers/authorization/workers/).
 
 A deployment creates the DNS record and the certificate of the host named in `routes`. In CI, Wrangler does this without asking, and replaces an existing DNS record or another Worker's claim on that host, so a wrong `pattern` takes a live site over.
 
@@ -50,4 +56,4 @@ The workflow pins the Wrangler version in its `WRANGLER` variable. Previews need
 
 ## Adding a site
 
-Add `<host>/wrangler.jsonc` here, then add the host to the `paths` list and to the `matrix` in the workflow. Check the `pattern` in `routes` before merging, for the reason given under Setup.
+Add `<host>/wrangler.jsonc` here, then add the host to the `paths` list and to the `matrix` in the workflow. Check the `pattern` in `routes` before merging, for the reason given under Setup. The pull request's Preview of the new site fails until the merge has created its Worker and the Previews token includes it.

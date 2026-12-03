@@ -36,6 +36,9 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: read
+    # Restricted to master in the repository settings, so its secrets, which
+    # replace the repository's of the same name, never reach a pull request branch.
+    environment: production
     strategy:
       fail-fast: false
       matrix:
