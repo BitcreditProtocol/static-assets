@@ -16,10 +16,9 @@ No framework or build command is required. Configure each Git-integrated Pages p
 
 | Project | Root directory | Build output directory | Custom domain |
 | --- | --- | --- | --- |
-| Wallet staging | `sites/wallet-staging.bit.cr` | `.` | `wallet-staging.bit.cr` |
 | Wallet production | `sites/wallet.bit.cr` | `.` | `wallet.bit.cr` |
 
-The eBills sites, `app-staging.bit.cr` and `app.bit.cr`, are not Pages projects. GitHub Actions deploys them as Cloudflare Workers; see [`workers/`](../workers/README.md).
+`wallet-staging.bit.cr` and the eBills sites, `app-staging.bit.cr` and `app.bit.cr`, are not Pages projects. GitHub Actions deploys them as Cloudflare Workers; see [`workers/`](../workers/README.md).
 
 ## Wallet Universal Links and Android App Links
 
@@ -40,7 +39,7 @@ https://<host>/contact/<network>/?nodeId=<wallet id>
 
 `<network>` is `bitcoin` or `testnet` (`AppConfig.networkNameFor`). It is a path segment rather than a second query parameter because WhatsApp's and iMessage's link detectors stop linkifying an https link that carries one, leaving it as inert text.
 
-Each of those paths is a real `index.html` — `receive/bitcoin/`, `contact/testnet/` and so on, each a verbatim copy of its action page, enforced by `scripts/validate-wallet-link-sites.mjs`. The `_redirects` rewrites below would make the copies unnecessary, but they are not applied by the live deployment: `/pay/<payload>` and `/contact/bitcoin/` both return the 404 page on production and staging, while `_headers` rules for the same paths do apply. Until someone gets to the bottom of that in the Pages projects, **a new network segment, or a network segment on `/pay/`, needs a matching directory here or every link of that shape 404s.**
+Each of those paths is a real `index.html` — `receive/bitcoin/`, `contact/testnet/` and so on, each a verbatim copy of its action page, enforced by `scripts/validate-wallet-link-sites.mjs`. Nothing rewrites one path to another. The sites used to carry a `_redirects` file that rewrote `/pay/*` to `/pay/index.html` and likewise for the other actions, but Cloudflare treats a rewrite from `/x/*` to `/x/index.html` as an infinite loop: Pages ignored the rules, and a Worker Preview is refused outright. **A new network segment, or a network segment on `/pay/`, needs a matching directory here or every link of that shape 404s.**
 
 The browser fallback also accepts the legacy `https://<host>/pay/<payload>`, `https://<host>/receive/?data=<payload>` and `https://<host>/contact/?data=<payload>` forms during the compatibility period. It never renders the payload as text or calls analytics/network APIs. It replaces the current history entry with `/pay/`, `/receive/` or `/contact/` before offering the custom-scheme button. This reduces exposure after the initial request, but it cannot prevent the original URL from reaching browser history or Cloudflare request metadata. Links carrying redeemable value should move to short-lived opaque identifiers rather than bearer-like data in a future protocol revision.
 
@@ -119,7 +118,7 @@ node scripts/validate-wallet-link-sites.mjs --strict
 
 Keep Web Analytics and third-party scripts disabled. Do not put Access, authentication, redirects, or a managed challenge in front of either `/.well-known/` endpoint. If request logs or Logpush are enabled, establish a retention/redaction policy for `/pay/*`, `/receive/*` and `/contact/*`; static Pages files cannot redact the URL before it reaches the edge.
 
-The checked-in `_headers` files provide JSON content types, `no-referrer`, `no-store` on payload routes, a restrictive Content Security Policy, clickjacking protection, and search-engine exclusion. The `_redirects` files internally serve the privacy-safe fallback for `/pay/*`, `/receive/*` and `/contact/*`.
+The checked-in `_headers` files provide JSON content types, `no-referrer`, `no-store` on payload routes, a restrictive Content Security Policy, clickjacking protection, and search-engine exclusion.
 
 ### Deployment validation
 
