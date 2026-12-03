@@ -6,6 +6,7 @@ Published content is isolated by deployment:
 
 - [`static/`](static/) is the deployment root for the existing static-assets domain. Configure that Cloudflare Pages project with root directory `static` and build output directory `.`.
 - [`sites/`](sites/README.md) contains independent website deployment roots.
+- [`workers/`](workers/README.md) holds the Cloudflare Worker configuration of the sites that GitHub Actions deploys, currently the eBills link sites.
 
 The repository root must never be used as a deployment root or build output directory. See the [sites deployment guide](sites/README.md) for the wallet and eBills Universal/App Link configuration and validation steps.
 

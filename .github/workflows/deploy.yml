@@ -1,0 +1,115 @@
+name: Deploy
+
+# Deploys the sites that are served as Cloudflare Workers (workers/README.md):
+# master to production, every pull request commit to a Preview of each site.
+
+on:
+  push:
+    branches: [master]
+    paths: &deployed
+      - sites/app-staging.bit.cr/**
+      - sites/app.bit.cr/**
+      - workers/**
+      - .github/workflows/deploy.yml
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+    paths: *deployed
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: deploy-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  WRANGLER: wrangler@4.169.1
+  WRANGLER_SEND_METRICS: "false"
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+jobs:
+  production:
+    name: Deploy ${{ matrix.site }}
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    # Restricted to master in the repository settings, so its secrets, which
+    # replace the repository's of the same name, never reach a pull request branch.
+    environment: production
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [app-staging.bit.cr, app.bit.cr]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      # Uploads only the files that changed, so deploying an unchanged site is cheap.
+      - run: npx --yes "$WRANGLER" deploy --config "workers/${{ matrix.site }}/wrangler.jsonc"
+
+  preview:
+    name: Deploy Previews
+    # Pull requests from forks and from Dependabot get no secrets, so no Preview.
+    if: >-
+      github.event_name == 'pull_request' && github.event.action != 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Deploy the Previews and comment their links
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          links=""
+          for config in workers/*/wrangler.jsonc; do
+            site="$(basename "$(dirname "$config")")"
+            # Wrangler writes what it did to this file, one JSON object per line.
+            result="$RUNNER_TEMP/$site.ndjson"
+            WRANGLER_OUTPUT_FILE_PATH="$result" npx --yes "$WRANGLER" preview --config "$config" --name "pr-$PR"
+            url="$(jq -r 'select(.type == "preview") | .preview_urls[0] // empty' "$result")"
+            links+="- \`$site\`: ${url:-no URL yet, deploy production once}"$'\n'
+          done
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none --body "### Previews"$'\n\n'"$links"
+
+  preview-cleanup:
+    name: Delete Previews
+    if: >-
+      github.event_name == 'pull_request' && github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Delete the Previews
+        env:
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          for config in workers/*/wrangler.jsonc; do
+            npx --yes "$WRANGLER" preview delete --config "$config" --name "pr-$PR" --skip-confirmation || true
+          done
