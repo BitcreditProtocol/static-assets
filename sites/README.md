@@ -18,8 +18,8 @@ No framework or build command is required. Configure each Git-integrated Pages p
 | --- | --- | --- | --- |
 | Wallet staging | `sites/wallet-staging.bit.cr` | `.` | `wallet-staging.bit.cr` |
 | Wallet production | `sites/wallet.bit.cr` | `.` | `wallet.bit.cr` |
-| eBills staging | `sites/app-staging.bit.cr` | `.` | `app-staging.bit.cr` |
-| eBills production | `sites/app.bit.cr` | `.` | `app.bit.cr` |
+
+The eBills sites, `app-staging.bit.cr` and `app.bit.cr`, are not Pages projects. GitHub Actions deploys them as Cloudflare Workers; see [`workers/`](../workers/README.md).
 
 ## Wallet Universal Links and Android App Links
 
@@ -166,7 +166,7 @@ Roll out staging first. Verify signed staging builds on physical Android and iOS
 
 The eBills app (Bitcredit e-bills, a separate Flutter app from the wallet) has its own pair of link sites. They reuse the wallet pages' layout, scripts, security headers and CSP, but have their own URL contract, so they are validated by their own scripts.
 
-| Environment | Pages root | HTTPS host | iOS application identifier | Android package | Custom-scheme fallback |
+| Environment | Site root | HTTPS host | iOS application identifier | Android package | Custom-scheme fallback |
 | --- | --- | --- | --- | --- | --- |
 | Staging | `sites/app-staging.bit.cr` | `app-staging.bit.cr` | `85W65YFC4J.org.bitcr.ebills.staging` | `org.bitcr.ebills.staging` | `bcrebill-staging://` |
 | Production | `sites/app.bit.cr` | `app.bit.cr` | `85W65YFC4J.org.bitcr.ebills` | `org.bitcr.ebills` | `bcrebill://` |
@@ -216,4 +216,4 @@ node scripts/validate-ebill-link-deployment.mjs app.bit.cr
 
 CI runs the structural check. Switch it to `--strict` in `.github/workflows/validate.yml` once the placeholders are gone. The deployment check fails while `assetlinks.json` carries a placeholder.
 
-On Android, verify with `adb shell pm verify-app-links --re-verify org.bitcr.ebills.staging` (or `org.bitcr.ebills`) and `adb shell pm get-app-links <package>`. The Apple CDN copies are at `https://app-site-association.cdn-apple.com/a/v1/app-staging.bit.cr` and `.../app.bit.cr`. The Cloudflare security settings and rollout order above apply unchanged.
+On Android, verify with `adb shell pm verify-app-links --re-verify org.bitcr.ebills.staging` (or `org.bitcr.ebills`) and `adb shell pm get-app-links <package>`. The Apple CDN copies are at `https://app-site-association.cdn-apple.com/a/v1/app-staging.bit.cr` and `.../app.bit.cr`. The Cloudflare security settings above apply unchanged. There is no staging-first rollout: every push to `master` deploys both eBills sites together (see [`workers/`](../workers/README.md)).

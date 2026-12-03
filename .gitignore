@@ -1,2 +1,5 @@
 # JetBrains IDE settings
 .idea/
+
+# Wrangler working files (workers/README.md)
+.wrangler/
