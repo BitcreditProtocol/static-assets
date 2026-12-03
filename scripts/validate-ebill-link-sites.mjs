@@ -209,10 +209,9 @@ for (const site of sites) {
     }
   }
 
-  const redirects = await read(site, "_redirects");
-  assert.match(redirects, /^\/contact\/\* \/contact\/index\.html 200$/m);
-  assert.match(redirects, /^\/pay\/\* \/pay\/index\.html 200$/m);
-  assert.doesNotMatch(redirects, /receive/);
+  // No rewrites: every link the app generates is a real index.html, and Cloudflare
+  // refuses a Worker Preview whose `_redirects` rewrites `/x/*` to `/x/index.html`.
+  await assert.rejects(read(site, "_redirects"), { code: "ENOENT" }, `${site.host}: must not have _redirects`);
 
   const headers = await read(site, "_headers");
   for (const requiredHeader of [
@@ -402,7 +401,6 @@ const allFiles = await Promise.all(
       ".well-known/apple-app-site-association",
       ".well-known/assetlinks.json",
       "_headers",
-      "_redirects",
       "404.html",
       "index.html",
       "landing.js",
