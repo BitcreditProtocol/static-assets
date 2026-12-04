@@ -43,7 +43,7 @@ const sites = [
     ],
     scheme: "bcrebill",
     androidInstallUrl: "https://play.google.com/store/apps/details?id=org.bitcr.ebills",
-    iosInstallUrl: "REPLACE_WITH_EBILLS_APP_STORE_URL",
+    iosInstallUrl: "https://testflight.apple.com/join/2yybWTxP",
     staging: false,
   },
 ];
@@ -165,6 +165,19 @@ function detectLanguage(script, languages) {
   };
   vm.runInNewContext(script, context);
   return context.bitcreditI18n.language;
+}
+
+// The iOS badge is visible and points at the configured listing even without
+// JavaScript; a TestFlight beta is labelled as such, never as the App Store.
+function assertIosBadge(html, site, page) {
+  const badge = html.match(/<a [^>]*id="ios-install"[^>]*>[\s\S]*?<\/a>/)?.[0];
+  assert.ok(badge, `${site.host}: ${page} must carry the iOS badge`);
+  assert.ok(badge.includes(`href="${site.iosInstallUrl}"`), `${site.host}: ${page} iOS badge must link ${site.iosInstallUrl}`);
+  assert.doesNotMatch(badge.split(">")[0], /\shidden\b/, `${site.host}: ${page} iOS badge must not be hidden`);
+  if (new URL(site.iosInstallUrl).hostname === "testflight.apple.com") {
+    assert.ok(badge.includes('data-i18n="install.testFlight"'), `${site.host}: ${page} iOS badge must say TestFlight`);
+    assert.ok(badge.includes('<span class="store-badge-name">TestFlight</span>'));
+  }
 }
 
 function translationKeys(html) {
@@ -298,8 +311,7 @@ for (const site of sites) {
 
   if (!site.staging) {
     assert.ok(rootHtml.includes(site.androidInstallUrl));
-    // A placeholder listing stays hidden even without JavaScript.
-    assert.match(rootHtml, /id="ios-install" href="REPLACE_WITH_[^"]*"[^>]* hidden>/);
+    assertIosBadge(rootHtml, site, "index.html");
   }
 
   for (const [action, parameter] of Object.entries(actions)) {
@@ -326,7 +338,7 @@ for (const site of sites) {
     } else {
       assert.ok(html.includes(site.androidInstallUrl));
       assert.ok(html.includes('id="open-hint"'));
-      assert.match(html, /id="ios-install" href="REPLACE_WITH_[^"]*"[^>]* hidden>/);
+      assertIosBadge(html, site, `${action}/index.html`);
     }
     assert.doesNotMatch(html, /requested-link|location\.href|analytics\.(js|google)/i);
 
