@@ -6,8 +6,9 @@ Sites deployed as Cloudflare Workers by [`.github/workflows/deploy.yml`](../.git
 | --- | --- | --- |
 | `app-staging.bit.cr` | `app-staging-bitcr` | [`app-staging.bit.cr/wrangler.jsonc`](app-staging.bit.cr/wrangler.jsonc) |
 | `app.bit.cr` | `app-bitcr` | [`app.bit.cr/wrangler.jsonc`](app.bit.cr/wrangler.jsonc) |
+| `wallet-staging.bit.cr` | `wallet-staging-bitcr` | [`wallet-staging.bit.cr/wrangler.jsonc`](wallet-staging.bit.cr/wrangler.jsonc) |
 
-The wallet sites and `static/` are still Cloudflare Pages projects connected to this repository, and deploy by themselves.
+`wallet.bit.cr` and `static/` are still Cloudflare Pages projects connected to this repository, and deploy by themselves.
 
 ## What runs when
 
@@ -22,7 +23,7 @@ The deployment does not validate anything; the `Validate` workflow checks every 
 
 ## Previews
 
-A Preview is Cloudflare's per-branch copy of a Worker ([Worker Previews](https://developers.cloudflare.com/workers/previews/), in open beta). Its URL is `pr-<number>-<worker>.<account subdomain>.workers.dev`, stays the same for the life of the pull request and is public. The apps claim only `app.bit.cr` and `app-staging.bit.cr`, so a link on a Preview host shows the browser fallback page and never opens the app.
+A Preview is Cloudflare's per-branch copy of a Worker ([Worker Previews](https://developers.cloudflare.com/workers/previews/), in open beta). Its URL is `pr-<number>-<worker>.<account subdomain>.workers.dev`, stays the same for the life of the pull request and is public. The apps claim only the sites' own hosts, so a link on a Preview host shows the browser fallback page and never opens the app.
 
 A Preview may have no URL until its Worker has been deployed to production once. Pull requests from forks and from Dependabot get no Preview, because they get no secrets.
 

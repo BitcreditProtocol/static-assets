@@ -203,10 +203,10 @@ for (const site of sites) {
     console.warn(`WARNING: ${message}`);
   }
 
-  const redirects = await read(site, "_redirects");
-  assert.match(redirects, /^\/pay\/\* \/pay\/index\.html 200$/m);
-  assert.match(redirects, /^\/receive\/\* \/receive\/index\.html 200$/m);
-  assert.match(redirects, /^\/contact\/\* \/contact\/index\.html 200$/m);
+  // No rewrites: every link the app generates is a real index.html. Cloudflare
+  // Pages ignored a `_redirects` that rewrote `/x/*` to `/x/index.html`, and
+  // refuses a Worker Preview that has one.
+  await assert.rejects(read(site, "_redirects"), { code: "ENOENT" }, `${site.host}: must not have _redirects`);
 
   const headers = await read(site, "_headers");
   for (const requiredHeader of [
@@ -410,7 +410,7 @@ for (const site of sites) {
     assert.equal(invalidResult.desktopQr.hidden, true);
 
     // The app puts the network in the path, so `/<action>/<network>/` has to be
-    // a real page: the deployed `_redirects` rewrites do not fire for it.
+    // a real page: nothing rewrites it to the action page.
     if (networkActions.includes(action)) {
       const parameter = action === "contact" ? "nodeId" : "data";
 
@@ -458,7 +458,6 @@ const allFiles = await Promise.all(
     read(site, ".well-known/apple-app-site-association"),
     read(site, ".well-known/assetlinks.json"),
     read(site, "_headers"),
-    read(site, "_redirects"),
     read(site, "404.html"),
     read(site, "index.html"),
     read(site, "landing.js"),

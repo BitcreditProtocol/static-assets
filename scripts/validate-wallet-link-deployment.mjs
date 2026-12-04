@@ -130,20 +130,4 @@ for (const path of fallbackPaths("deployment-validation")) {
   assert.match(fallbackResponse.headers.get("x-robots-tag") ?? "", /noindex/i);
 }
 
-// The `_redirects` rewrites are not applied by the live deployment, so the
-// documented `/<action>/<payload>` form 404s on both hosts. Nothing the app
-// generates uses it, hence a warning rather than a failure - but it is the
-// reason the shapes above are served as real files instead.
-for (const action of ["pay", "receive", "contact"]) {
-  const response = await fetch(`https://${requestedHost}/${action}/deployment-validation`, {
-    redirect: "manual",
-    headers: { "user-agent": "bitcredit-wallet-link-validator/1.0" },
-  });
-  if (response.status !== 200) {
-    console.warn(
-      `WARNING: /${action}/<payload> returned HTTP ${response.status}: the _redirects rewrite is not in effect`,
-    );
-  }
-}
-
 console.log(`Deployment validation passed for ${requestedHost}.`);
