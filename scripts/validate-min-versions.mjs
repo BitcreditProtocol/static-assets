@@ -5,9 +5,9 @@ import path from "node:path";
 const repositoryRoot = path.resolve(import.meta.dirname, "..");
 // The contract propose-wallet-minimum.py in BitcreditProtocol/.github enforces when it reads
 // these files: exactly one key, and MAJOR.MINOR.PATCH without leading zeros. Every installed
-// wallet and eBills app reads one of them at start-up, so a hand edit gets the same check here.
+// wallet, eBills app and dashboard reads one of them at start-up, so a hand edit gets the same check here.
 const versionPattern = /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/;
-const apps = ["wallet", "ebills"];
+const apps = ["wallet", "ebills", "dashboard"];
 const environments = ["dev", "staging", "prod"];
 
 for (const app of apps) {

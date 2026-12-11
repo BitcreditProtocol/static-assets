@@ -1,6 +1,6 @@
 name: Validate
 
-# The sites and the wallet and eBills minimum versions are served as committed, with no build step, so
+# The sites and the wallet, eBills and dashboard minimum versions are served as committed, with no build step, so
 # this is the only check a change gets before it is live.
 
 on:
