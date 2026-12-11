@@ -17,3 +17,13 @@ The repository root must never be used as a deployment root or build output dire
 | Development | [`wallet/min-version/dev/min-supported-version.json`](static/wallet/min-version/dev/min-supported-version.json) |
 | Staging | [`wallet/min-version/staging/min-supported-version.json`](static/wallet/min-version/staging/min-supported-version.json) |
 | Production | [`wallet/min-version/prod/min-supported-version.json`](static/wallet/min-version/prod/min-supported-version.json) |
+
+## eBills minimum supported version
+
+The eBills app reads `https://static.bit.cr/ebills/min-version/<environment>/min-supported-version.json` at start-up and asks for an update below that version. The value is a plain `MAJOR.MINOR.PATCH`, checked by `scripts/validate-min-versions.mjs`.
+
+| eBills environment | Path under `static/` |
+| --- | --- |
+| Development | [`ebills/min-version/dev/min-supported-version.json`](static/ebills/min-version/dev/min-supported-version.json) |
+| Staging | [`ebills/min-version/staging/min-supported-version.json`](static/ebills/min-version/staging/min-supported-version.json) |
+| Production | [`ebills/min-version/prod/min-supported-version.json`](static/ebills/min-version/prod/min-supported-version.json) |
