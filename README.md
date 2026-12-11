@@ -27,3 +27,13 @@ The eBills app reads `https://static.bit.cr/ebills/min-version/<environment>/min
 | Development | [`ebills/min-version/dev/min-supported-version.json`](static/ebills/min-version/dev/min-supported-version.json) |
 | Staging | [`ebills/min-version/staging/min-supported-version.json`](static/ebills/min-version/staging/min-supported-version.json) |
 | Production | [`ebills/min-version/prod/min-supported-version.json`](static/ebills/min-version/prod/min-supported-version.json) |
+
+## Dashboard minimum supported version
+
+The Wildcat dashboard's minimum supported version is served at `https://static.bit.cr/dashboard/min-version/<environment>/min-supported-version.json`. The value is a plain `MAJOR.MINOR.PATCH`, checked by `scripts/validate-min-versions.mjs`. The dashboard is a web app on another origin, so these files are served with `Access-Control-Allow-Origin: *` (`static/_headers`).
+
+| Dashboard environment | Path under `static/` |
+| --- | --- |
+| Development | [`dashboard/min-version/dev/min-supported-version.json`](static/dashboard/min-version/dev/min-supported-version.json) |
+| Staging | [`dashboard/min-version/staging/min-supported-version.json`](static/dashboard/min-version/staging/min-supported-version.json) |
+| Production | [`dashboard/min-version/prod/min-supported-version.json`](static/dashboard/min-version/prod/min-supported-version.json) |
