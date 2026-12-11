@@ -1,0 +1,24 @@
+// Wallet staging link site, served as a static-assets-only Worker (no script).
+// Deployed by .github/workflows/deploy.yml; see ../README.md.
+{
+  "name": "wallet-staging-bitcr",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    // Served as committed, with no build step. The directory holds only what is
+    // published, which is why this file lives outside it.
+    "directory": "../../sites/wallet-staging.bit.cr",
+    "html_handling": "auto-trailing-slash",
+    // Workers serve 404.html only when asked to; Pages did it by itself.
+    "not_found_handling": "404-page"
+  },
+  // Production is reachable on the custom domain only.
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "wallet-staging.bit.cr", "custom_domain": true }
+  ],
+  // Pull request Previews get a workers.dev URL. The apps do not claim those
+  // hosts, so a Preview shows the browser fallback pages and never opens the app.
+  "preview_urls": true,
+  // Required for `wrangler preview`; empty because the site has no bindings.
+  "previews": {}
+}
